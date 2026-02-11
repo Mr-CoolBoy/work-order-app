@@ -1,0 +1,88 @@
+<!-- <div class="timeline-toolbar p-3 bg-white border-bottom d-flex justify-content-between align-items-center">
+  <div class="d-flex align-items-center gap-3">
+    <h5 class="m-0 fw-bold">Production Schedule</h5>
+    
+    <div class="btn-group" role="group">
+      <input type="radio" class="btn-check" name="vmode" id="vDay" 
+             [checked]="workOrderService.viewMode() === 'Day'" 
+             (change)="workOrderService.setMode('Day')">
+      <label class="btn btn-outline-secondary btn-sm" for="vDay">Day</label>
+
+      <input type="radio" class="btn-check" name="vmode" id="vWeek" 
+             [checked]="workOrderService.viewMode() === 'Week'" 
+             (change)="workOrderService.setMode('Week')">
+      <label class="btn btn-outline-secondary btn-sm" for="vWeek">Week</label>
+
+      <input type="radio" class="btn-check" name="vmode" id="vMonth" 
+             [checked]="workOrderService.viewMode() === 'Month'" 
+             (change)="workOrderService.setMode('Month')">
+      <label class="btn btn-outline-secondary btn-sm" for="vMonth">Month</label>
+    </div>
+  </div>
+
+  <button class="btn btn-primary btn-sm" (click)="jumpToToday()">
+    Today
+  </button>
+</div> -->
+
+<div class="custom-dropdown" (click)="toggleDropdown($event)">
+    <div class="dropdown-selected">
+        {{ workOrderService.viewMode() }} View
+        <i class="bi bi-chevron-down"></i>
+    </div>
+
+    <div class="dropdown-menu" *ngIf="isDropdownOpen">
+        <div class="dropdown-item" [class.active]="workOrderService.viewMode() === 'Day'"
+            (click)="selectViewMode('Day', $event)">
+            Day View
+        </div>
+        <div class="dropdown-item" [class.active]="workOrderService.viewMode() === 'Week'"
+            (click)="selectViewMode('Week', $event)">
+            Week View
+        </div>
+        <div class="dropdown-item" [class.active]="workOrderService.viewMode() === 'Month'"
+            (click)="selectViewMode('Month', $event)">
+            Month View
+        </div>
+    </div>
+</div>
+
+<div class="timeline-container">
+
+    <div class="timeline-corner d-flex align-items-center justify-content-center">
+        <strong>Work Center</strong>
+    </div>
+
+    <div class="timeline-header-track" #headerTrack>
+        <timeline-header [columns]="workOrderService.columns()">
+        </timeline-header>
+    </div>
+
+    <div class="timeline-sidebar" #sidebarTrack>
+        <div class="sidebar-cell" *ngFor="let center of workOrderService.workCenters()">
+            {{ center.name }}
+        </div>
+    </div>
+
+    <div class="timeline-grid-body" #mainScroll (scroll)="onScroll($event)">
+
+        <div class="grid-row" *ngFor="let center of workOrderService.workCenters()" [style.width.px]="totalWidth"
+            (click)="onEmptyCellClick($event, center.id)">
+
+            <ng-container *ngFor="let order of getOrders(center.id)">
+                <work-order-bar [order]="order" [style.left]="getOrderPosition(order).left"
+                    [style.width]="getOrderPosition(order).width" (edit)="onEditOrder($event)"
+                    (delete)="onDeleteOrder($event)">
+                </work-order-bar>
+            </ng-container>
+
+        </div>
+
+        <div class="today-line" [style.left]="todayPosition"></div>
+    </div>
+
+    <work-order-panel [isOpen]="isPanelOpen" [mode]="panelMode" [activeOrder]="selectedOrder"
+        [initialDate]="newOrderDate" [initialWorkCenterId]="newOrderCenterId" (close)="isPanelOpen = false"
+        (save)="onPanelSave($event)">
+    </work-order-panel>
+</div>

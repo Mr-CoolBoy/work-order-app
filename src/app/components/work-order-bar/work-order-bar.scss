@@ -1,0 +1,133 @@
+@import '../../../styles/variables';
+
+:host {
+  display: block;
+  position: absolute;
+  height: $bar-height; // 36px
+  top: 12px; // (Row Height 60px - Bar Height 36px) / 2 = Centered
+  border-radius: 4px;
+  overflow: visible; // Allow menu to spill out
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.1s;
+
+  &:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    z-index: 100; // Bring to front on hover
+  }
+}
+
+.order-content {
+  height: 100%;
+  width: 100%;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: $font-weight-medium;
+  
+  // Prevent text selection while dragging
+  user-select: none;
+}
+
+// --- Status Variants ---
+.status-open {
+  background-color: $color-status-open-bg;
+  color: $color-status-open-text;
+  border-left: 3px solid $color-status-open-text;
+}
+
+.status-in-progress {
+  background-color: $color-status-progress-bg;
+  color: $color-status-progress-text;
+  border-left: 3px solid $color-status-progress-text;
+}
+
+/* Add a subtle stripe pattern for "In Progress" (Common in ERPs) */
+.status-in-progress {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+}
+
+/* Round the corners more softly */
+:host {
+  border-radius: 6px; /* Slightly softer than 4px */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1); /* Subtle depth */
+}
+
+/* Ensure text doesn't overflow */
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80%; /* Leave room for the 3 dots */
+}
+
+.status-complete {
+  background-color: $color-status-complete-bg;
+  color: $color-status-complete-text;
+  border-left: 3px solid $color-status-complete-text;
+}
+
+.status-blocked {
+  background-color: $color-status-blocked-bg;
+  color: $color-status-blocked-text;
+  border-left: 3px solid $color-status-blocked-text;
+}
+
+.order-info {
+  display: flex;
+  align-items: center;
+  overflow: hidden; // Prevent long text from pushing dots out
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.4); // Semi-transparent based on bar color
+}
+
+// --- Context Menu ---
+.action-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: white;
+  border: 1px solid $color-grid-border;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  z-index: 999;
+  min-width: 120px;
+  padding: 4px 0;
+  
+  button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 16px;
+    border: none;
+    background: none;
+    font-size: 13px;
+    color: $color-text-primary;
+    cursor: pointer;
+    
+    &:hover {
+      background-color: $color-row-hover;
+    }
+    
+    &.text-danger {
+      color: #dc3545;
+    }
+  }
+}

@@ -1,12 +1,14 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TimelineComponent } from './components/timeline/timeline'; // <--- Import this!
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule, TimelineComponent], // <--- Add to imports array
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrls: ['./app.scss']
 })
-export class App {
-  protected readonly title = signal('work-order-app');
+export class AppComponent {
+  // You can remove the injected service here if you aren't using it in app.component.ts anymore
 }

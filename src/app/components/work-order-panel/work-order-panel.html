@@ -1,0 +1,58 @@
+<div class="panel-backdrop" *ngIf="isOpen" (click)="close.emit()"></div>
+
+<div class="panel-container" [class.open]="isOpen">
+    <div class="panel-header">
+        <h2>{{ mode === 'create' ? 'New Work Order' : 'Edit Work Order' }}</h2>
+        <button class="btn-close" (click)="close.emit()"></button>
+    </div>
+
+    <div class="panel-body">
+        <form [formGroup]="form">
+
+            <div class="mb-3">
+                <label class="form-label">Order Name</label>
+                <input type="text" class="form-control" formControlName="title" placeholder="e.g. Order #4024">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Work Center</label>
+                <ng-select [items]="centers()" bindLabel="name" bindValue="id"
+                    formControlName="workCenterId"></ng-select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <ng-select [items]="statusOptions" formControlName="status"></ng-select>
+            </div>
+
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label class="form-label">Start Date</label>
+                    <div class="input-group">
+                        <input class="form-control" placeholder="yyyy-mm-dd" name="dp1" formControlName="startDate"
+                            ngbDatepicker #d1="ngbDatepicker">
+                        <button class="btn btn-outline-secondary bi bi-calendar3" (click)="d1.toggle()"
+                            type="button"></button>
+                    </div>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label">End Date</label>
+                    <div class="input-group">
+                        <input class="form-control" placeholder="yyyy-mm-dd" name="dp2" formControlName="endDate"
+                            ngbDatepicker #d2="ngbDatepicker">
+                        <button class="btn btn-outline-secondary bi bi-calendar3" (click)="d2.toggle()"
+                            type="button"></button>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="panel-footer">
+        <button class="btn btn-outline-secondary" (click)="close.emit()">Cancel</button>
+        <button class="btn btn-primary" (click)="onSubmit()" [disabled]="form.invalid">
+            {{ mode === 'create' ? 'Create' : 'Save Changes' }}
+        </button>
+    </div>
+</div>

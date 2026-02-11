@@ -1,0 +1,16 @@
+<div class="order-content" 
+     [ngClass]="'status-' + order.status.toLowerCase().replace(' ', '-')"
+     (mouseenter)="isHovered = true"
+     (mouseleave)="isHovered = false; showMenu = false"> <div class="order-info">
+    <span class="text-truncate fw-bold">{{ order.title }}</span>
+    <span class="status-badge ms-2">{{ order.status }}</span> </div>
+
+  <div class="actions" *ngIf="isHovered || showMenu" (click)="toggleMenu($event)">
+    <i class="bi bi-three-dots-vertical"></i> 
+  </div>
+</div>
+
+<div *ngIf="showMenu" class="action-menu">
+  <button (click)="onEdit($event)">Edit</button>
+  <button class="text-danger" (click)="onDelete($event)">Delete</button>
+</div>

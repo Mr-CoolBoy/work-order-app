@@ -1,0 +1,98 @@
+@import '../../../styles/variables';
+
+/* --- 1. The Container --- */
+.timeline-container {
+  display: grid;
+  grid-template-columns: $sidebar-width 1fr; /* Fixed Left, Fluid Right */
+  grid-template-rows: $header-height 1fr;    /* Fixed Header, Fluid Body */
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* --- 2. The Sidebar (Left) --- */
+.timeline-sidebar {
+  grid-column: 1;
+  grid-row: 2;
+  overflow: hidden; /* HIDDEN! We scroll it via JS sync only */
+  background: white;
+  border-right: 1px solid $border-color;
+  
+  // The Individual Work Center Name
+  .sidebar-cell {
+    height: $row-height;       /* STRICT 60px */
+    line-height: $row-height;  /* Vertically center text */
+    padding: 0 16px;
+    border-bottom: 1px solid $border-color;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;    /* Includes border in height calc */
+  }
+}
+
+/* --- 3. The Grid Body (Right) --- */
+.timeline-grid-body {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  overflow-x: auto; /* Enables horizontal scrollbar */
+  overflow-y: auto; /* Enables vertical scrollbar */
+  // The Track where bars live
+  .grid-row {
+    height: $row-height;       /* STRICT 60px */
+    border-bottom: 1px solid $border-color;
+    position: relative;        /* Necessary for absolute positioning of bars */
+    box-sizing: border-box;    /* Includes border in height calc */
+    
+    /* Optional: Hover effect to verify alignment visually */
+    &:hover {
+      background-color: #F8F9FA;
+    }
+  }
+}
+
+.custom-dropdown {
+  position: relative;
+  width: 150px;
+  cursor: pointer;
+  
+  .dropdown-selected {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 100;
+    margin-top: 4px;
+    display: block; // Override bootstrap if it interferes
+  }
+
+  .dropdown-item {
+    padding: 8px 12px;
+    transition: background 0.2s;
+    
+    &:hover {
+      background: #f5f5f5;
+    }
+    
+    &.active {
+      background: #e3f2fd;
+      color: #0d6efd;
+      font-weight: bold;
+    }
+  }
+}

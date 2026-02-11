@@ -1,0 +1,45 @@
+.container {
+  font-family: "Circular-Std", -apple-system, sans-serif;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 2rem;
+}
+
+.test-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #f9f9f9;
+
+  h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+  }
+}
+
+.custom-select {
+  max-width: 300px;
+}
+
+.result {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  
+  strong {
+    color: #3498db;
+  }
+}
+
+.success-message {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 8px;
+  color: #155724;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
